@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafarSathi — Har Safar Ka Smart Sathi</title>
+  <meta name="description" content="Download SafarSathi v1.2 — India's offline-first AI budget trip planner, group expense splitter, WhatsApp & PDF exporter, and emergency SOS companion." />
+  <meta property="og:title" content="SafarSathi — Har Safar Ka Smart Sathi" />
+  <meta property="og:description" content="Plan budget Indian trips with AI, split group kharch cleanly, and stay safe offline. Free Android APK v1.2." />
+  <style>
+    :root {
+      --primary: #0D9488;
+      --primary-dark: #0F4C5C;
+      --accent: #F59E0B;
+      --accent-deep: #E85D04;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --teal-soft: #F0FDFA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+
+    .brand-text {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-text .s1 { color: var(--primary-dark); }
+    .brand-text .s2 { color: var(--accent-deep); }
+
+    .lang-btn {
+      border: 1.5px solid var(--primary);
+      background: var(--surface);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background: var(--teal-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 36px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-soft);
+      color: var(--primary-dark);
+      border: 1px solid #99F6E4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.8px;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    h1 span { color: var(--accent-deep); }
+
+    .subtitle {
+      max-width: 600px;
+      margin: 0 auto 26px;
+      font-size: clamp(15px, 3.2vw, 18px);
+      color: var(--muted);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 520px) {
+      .cta-group {
+        flex-direction: row;
+        justify-content: center;
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 28px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(15, 76, 92, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(15, 76, 92, 0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--primary-dark);
+      border: 1.5px solid var(--border);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      transition: background 0.15s ease;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .btn-secondary:hover { background: var(--teal-soft); }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 28px 0;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 860px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+      background: var(--teal-soft);
+    }
+
+    .card-icon.amber { background: #FEF3C7; }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Install Steps */
+    .install-box {
+      background: linear-gradient(135deg, var(--primary-dark), #0B3A46);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px 22px;
+      margin: 12px 0;
+    }
+
+    .install-box h2 {
+      font-size: 22px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .step {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .step h4 { font-size: 15px; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: #CCFBF1; }
+
+    /* Feedback banner */
+    .feedback {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-top: 12px;
+    }
+
+    .feedback h3 { color: var(--primary-dark); font-size: 19px; margin-bottom: 6px; }
+    .feedback p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+
+    /* Footer */
+    footer {
+      margin-top: 32px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">
+        <div class="brand-mark">S</div>
+        <div class="brand-text"><span class="s1">Safar</span><span class="s2">Sathi</span></div>
+      </a>
+      <button class="lang-btn" id="langToggle" aria-label="Toggle language">हिंदी में देखें</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill"><span class="pill-dot"></span><span data-en="Free Android Beta • v1.2 Live" data-hi="फ्री Android बीटा • v1.2 लाइव">Free Android Beta • v1.2 Live</span></div>
+      <h1 data-en="Har Safar Ka <span>Smart Sathi</span>" data-hi="हर सफ़र का <span>स्मार्ट साथी</span>">Har Safar Ka <span>Smart Sathi</span></h1>
+      <p class="subtitle" data-en="Plan budget Indian trips with AI, split group kharch cleanly, export offline PDF plans, and keep emergency helplines 1 tap away." data-hi="AI से बजट ट्रिप प्लान करें, दोस्तों का खर्च बराबर बांटें, ऑफलाइन PDF सेव करें और आपातकालीन हेल्पलाइन 1 टैप पर रखें।">
+        Plan budget Indian trips with AI, split group kharch cleanly, export offline PDF plans, and keep emergency helplines 1 tap away.
+      </p>
+
+      <div class="cta-group">
+        <!-- NOTE: Replace href below with your GitHub Release or Drive direct download APK link -->
+        <a href="safarsathi-v1.2.apk" class="btn-primary" id="downloadBtn" download>
+          <span>⬇</span>
+          <span data-en="Download APK (v1.2)" data-hi="APK डाउनलोड करें (v1.2)">Download APK (v1.2)</span>
+        </a>
+        <a href="#install" class="btn-secondary">
+          <span data-en="How to Install?" data-hi="इंस्टॉल कैसे करें?">How to Install?</span>
+        </a>
+      </div>
+
+      <div class="trust-row">
+        <span data-en="✓ 100% Free Beta" data-hi="✓ 100% फ्री बीटा">✓ 100% Free Beta</span>
+        <span data-en="✓ No Forced Login" data-hi="✓ लॉगिन की ज़रूरत नहीं">✓ No Forced Login</span>
+        <span data-en="✓ Hindi + English" data-hi="✓ हिंदी + अंग्रेज़ी">✓ Hindi + English</span>
+        <span data-en="✓ Offline-First" data-hi="✓ ऑफलाइन चलता है">✓ Offline-First</span>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <h2 class="section-title" data-en="Why Indian Travellers Love SafarSathi" data-hi="सफ़रसाथी में क्या ख़ास है">Why Indian Travellers Love SafarSathi</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">✨</div>
+          <h3 data-en="AI Budget Trip Planner" data-hi="AI बजट ट्रिप प्लानर">AI Budget Trip Planner</h3>
+          <p data-en="Enter origin, destination, days & budget to get a full day-by-day plan with Live Gemini AI and offline fallback." data-hi="जगह, दिन और बजट डालें और सेकंडों में पूरा डे-बाय-डे प्लान पाएं—ऑनलाइन AI और ऑफलाइन बैकअप के साथ।">Enter origin, destination, days & budget to get a full day-by-day plan with Live Gemini AI and offline fallback.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon amber">📄</div>
+          <h3 data-en="WhatsApp Share & PDF" data-hi="WhatsApp शेयर और PDF">WhatsApp Share & PDF</h3>
+          <p data-en="Send your trip plan straight to your friends' WhatsApp group or export a clean offline A4 PDF." data-hi="पूरा ट्रिप प्लान 1 टैप में WhatsApp ग्रुप पर भेजें या ऑफलाइन A4 PDF सेव करें।">Send your trip plan straight to your friends' WhatsApp group or export a clean offline A4 PDF.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">💸</div>
+          <h3 data-en="Group Expense Splitter" data-hi="ग्रुप खर्च स्प्लिटर">Group Expense Splitter</h3>
+          <p data-en="Add custom friends, log shared expenses, and auto-calculate who owes whom—saved locally on your phone." data-hi="दोस्तों के नाम जोड़ें, खर्च लिखें और हिसाब अपने आप निकालें—सारा डेटा फ़ोन में सुरक्षित।">Add custom friends, log shared expenses, and auto-calculate who owes whom—saved locally on your phone.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon amber">🗺️</div>
+          <h3 data-en="12 Curated Indian Spots" data-hi="12 चुनिंदा भारतीय डेस्टिनेशन">12 Curated Indian Spots</h3>
+          <p data-en="Budget, spiritual & hidden gems including Varanasi, Rishikesh, Bodh Gaya, Darjeeling, Kedarnath, Spiti & more." data-hi="वाराणसी, ऋषिकेश, बोधगया, दार्जिलिंग, केदारनाथ, स्पीति और कई बेहतरीन जगहों की गाइड।">Budget, spiritual & hidden gems including Varanasi, Rishikesh, Bodh Gaya, Darjeeling, Kedarnath, Spiti & more.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3 data-en="Offline SOS Helplines" data-hi="ऑफलाइन SOS हेल्पलाइन">Offline SOS Helplines</h3>
+          <p data-en="One-tap access to 112 (Emergency), 139 (Railway), 1091 (Women Helpline) & 108 (Ambulance) without internet." data-hi="बिना इंटरनेट के 1 टैप में 112 (इमरजेंसी), 139 (रेलवे), 1091 (महिला हेल्पलाइन) और 108 (एम्बुलेंस)।">One-tap access to 112 (Emergency), 139 (Railway), 1091 (Women Helpline) & 108 (Ambulance) without internet.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon amber">文</div>
+          <h3 data-en="Instant Hindi & English" data-hi="हिंदी और अंग्रेज़ी टॉगल">Instant Hindi & English</h3>
+          <p data-en="Switch the entire app between Hindi and English anytime with a single tap." data-hi="एक टैप में पूरा ऐप हिंदी या अंग्रेज़ी में बदलें।">Switch the entire app between Hindi and English anytime with a single tap.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install Steps -->
+    <section class="section" id="install">
+      <div class="install-box">
+        <h2 data-en="Install in 3 Easy Steps" data-hi="3 आसान स्टेप्स में इंस्टॉल करें">Install in 3 Easy Steps</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h4 data-en="Download the APK" data-hi="APK डाउनलोड करें">Download the APK</h4>
+            <p data-en="Tap the Download APK button above and wait a few seconds for the file to finish." data-hi="ऊपर दिए Download APK बटन पर टैप करें और फ़ाइल पूरी डाउनलोड होने दें।">Tap the Download APK button above and wait a few seconds for the file to finish.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h4 data-en="Allow Browser Install" data-hi="ब्राउज़र इंस्टॉल अलाउ करें">Allow Browser Install</h4>
+            <p data-en="Open the downloaded file. If Android asks, tap Settings → Allow from this source." data-hi="फ़ाइल खोलें। अगर Android पूछे, तो Settings → Allow from this source ऑन करें।">Open the downloaded file. If Android asks, tap Settings → Allow from this source.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h4 data-en="Open & Plan Your Trip" data-hi="खोलें और ट्रिप प्लान करें">Open & Plan Your Trip</h4>
+            <p data-en="No login needed! Pick a destination, set your budget, and enjoy your trip." data-hi="कोई लॉगिन नहीं! जगह चुनें, बजट डालें और तुरंत प्लान तैयार करें।">No login needed! Pick a destination, set your budget, and enjoy your trip.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback -->
+    <section class="section">
+      <div class="feedback">
+        <h3 data-en="Found a bug or want a feature?" data-hi="कोई सुझाव या बग मिला?">Found a bug or want a feature?</h3>
+        <p data-en="This is our early community beta. Share your feedback directly with the founder so we can build v1.3 for you!" data-hi="यह हमारा अर्ली बीटा वर्ज़न है। अपना सुझाव सीधे भेजें ताकि v1.3 में आपके हिसाब से फ़ीचर जोड़ सकें!">This is our early community beta. Share your feedback directly with the founder so we can build v1.3 for you!</p>
+        <a href="mailto:rishuranjan08@gmail.com?subject=SafarSathi%20v1.2%20Beta%20Feedback" class="btn-secondary">
+          <span data-en="Send Beta Feedback" data-hi="फीडबैक भेजें">Send Beta Feedback</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2026 SafarSathi • Built by Rishu Ranjan in India</p>
+      <p style="margin-top: 8px;">
+        <a href="privacy_policy.html">Privacy Policy</a> •
+        <a href="mailto:rishuranjan08@gmail.com">Contact</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('langToggle');
+    let lang = 'en';
+    btn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'hi' : 'en';
+      document.querySelectorAll('[data-en]').forEach((el) => {
+        el.innerHTML = el.getAttribute('data-' + lang);
+      });
+      btn.textContent = lang === 'en' ? 'हिंदी में देखें' : 'View in English';
+    });
+  </script>
+</body>
+</html>
